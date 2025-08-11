@@ -46,6 +46,45 @@ Implement a task dependency system that allows tasks to depend on other tasks. T
 4. Calculate the earliest possible start date for each task based on its dependencies
 5. Visualize the dependency graph
 
+## Solution:
+
+Part: Include all Parts in the following screenshot as the last Part is the crucial one that covers everything.
+
+1. Design UI
+   └─ No dependencies
+   ![Design UI](public/DesignUi.png)
+
+2. Set up database
+   └─ No dependencies
+   ![Design UI](public/SetUpDatabse.png)
+
+3. Implement backend API
+   └─ Depends on:
+       └─ 2. Set up database
+    ![Design UI](public/ImplementBackedn.png)
+
+4. Integrate frontend with API
+   └─ Depends on:
+       ├─ 1. Design UI
+       └─ 3. Implement backend API
+    ![Design UI](public/IntegrateFrontEnd.png)
+
+5. Final QA testing
+   └─ Depends on:
+       └─ 4. Integrate frontend with API
+    ![Design UI](public/FinalTesting.png)
+
+As you can see, I’ve created the task with a due date, along with generated images from Pexels. Task dependencies are implemented, and the cycle can be seen in the screenshot below. I can improve the UI later.
+
+![Design UI](public/Dependecies.png)
+![Design UI](public/Dependencies2.png)
+
+Cycle Detection: [Watch on Google Drive](https://drive.google.com/file/d/1px1552sEKyNZMPGbCxM2tFhK5ExfmBPB/view?usp=sharing)
+
+Also, while writing the code for routing. I was coming up woth how much hours (duration) to spend on the tasks, therefore you could see that in the code. But UI wise, it is what the task wants me to do.
+
+It was fu doing it! Thank you so much!
+
 ## Submission:
 
 1. Add a new "Solution" section to this README with a description and screenshot or recording of your solution. 

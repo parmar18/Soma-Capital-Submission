@@ -11,4 +11,22 @@ model Todo {
   id        Int      @id @default(autoincrement())
   title     String
   createdAt DateTime  @default(now())
+  imageUrl  String?
+  dueDate   DateTime?
+
+  durationHours Int               @default(24)
+  dependents    TaskDependency[]  @relation("Dependents")
+  dependsOn     TaskDependency[]  @relation("DependsOn")
+  
+}
+
+model TaskDependency {
+  
+  taskId       Int
+  dependsOnId  Int
+
+  task         Todo @relation("Dependents", fields: [taskId], references: [id], onDelete: Cascade)
+  dependsOn    Todo @relation("DependsOn", fields: [dependsOnId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, dependsOnId])
 }
